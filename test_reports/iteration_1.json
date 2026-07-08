@@ -1,0 +1,53 @@
+{
+  "summary": "Iteration 1 full-stack test of AutoPilot AI. Backend: 12/12 pytest pass (auth demo/me/logout, /auth/session errors, AI chat SSE with real Claude Sonnet 4.6, /ai/history, /ai/marketing SSE). Frontend: demo login, protected route redirect, auth persistence on reload, all 12 sidebar nav links, dashboard KPIs with INR values, revenue/sales-trend charts, AI insights strip, Customers search filter, Inventory add-product dialog, AI Employee streaming chat response, dark mode toggle changing html.dark class, and logout flow all work. One real UX bug: floating AI button is visually covered by the 'Made with Emergent' badge in the bottom-right corner — the topmost element at the button center is #emergent-badge, so real user clicks hit the badge instead of the Ask-AI button (programmatic JS click on the button navigates to /ai correctly, confirming the handler works).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "FloatingAI",
+        "issue": "Floating Ask-AI button (bottom-right) is overlapped by the '#emergent-badge' anchor at the same corner. document.elementFromPoint at the button center returns the emergent badge, so normal user clicks are intercepted and the /ai navigation never fires. Fix by raising the FloatingAI z-index above the badge (e.g. z-50 and inline zIndex: 9999) or shifting its position (e.g. bottom-24 right-6) so the two do not overlap.",
+        "selector": "[data-testid='floating-ai-btn']",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Multiple (Dashboard, Analytics, etc.)",
+        "issues": [
+          "Recharts logs many warnings 'width(-1) height(-1) of chart should be greater than 0' — chart containers render with 0 dimensions briefly on mount. Cosmetic only; charts render fine after mount.",
+          "DialogContent (Inventory add-product) is missing Description/aria-describedby, causing a Radix a11y warning."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix Floating AI button z-index / position so it is not intercepted by the '#emergent-badge' in the bottom-right corner (raise z-index above 9999 or move to bottom-24).",
+    "(Nice-to-have) Add DialogDescription (or aria-describedby) to Inventory add-product DialogContent to remove Radix warning.",
+    "(Nice-to-have) Give Recharts ResponsiveContainer a minHeight so the transient width/height=-1 warnings go away."
+  ],
+  "critical_code_review_comments": [
+    "server.py stores emergent session_token as-is in DB but demo tokens have prefix 'demo_' — fine, but consider a 'kind' field for future distinction.",
+    "get_current_user does not delete expired sessions when it finds them expired; consider TTL index on user_sessions.expires_at.",
+    "SSE endpoints (ai/chat, ai/marketing) do not catch exceptions inside the async generator — if LlmChat raises mid-stream the client gets a hung connection. Wrap gen() in try/except and yield an error event.",
+    "CORS allow_origins default '*' combined with allow_credentials=True is unsafe in production; tighten to the frontend origin.",
+    "Frontend AuthContext calls /auth/me on mount — skips only if session_id in hash. Good."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "test_credentials": "Demo login only — POST /api/auth/demo (no user credentials). /app/memory/test_credentials.md is empty (expected for demo-only auth).",
+  "seed_data_creation": "None — mock data is embedded in frontend (mockData.js). Test-only DB rows created by demo login (user_sessions).",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All backend endpoints verified via pytest in /app/backend/tests/backend_test.py (12 tests). Frontend E2E covered demo login, protected route, KPIs, charts, sidebar nav for all 12 pages, Customers search, Inventory dialog, AI chat streaming (Claude Sonnet 4.6), dark mode, logout. Only the floating AI button click-through was blocked by the '#emergent-badge' overlap — retest after fix by verifying document.elementFromPoint at the button center returns the button (or a descendant of it), then a normal Playwright click navigates to /ai.",
+  "rca of the issue": "Floating AI button bug — The <a id='emergent-badge'> injected by the platform sits fixed at bottom-right with a high z-index/stacking context. The FloatingAI component uses 'fixed bottom-6 right-6 z-40'. Because the badge is added later and/or has a higher effective stacking, elementFromPoint(centerX, centerY) returns #emergent-badge. Repro: 1) demo login → /dashboard 2) click [data-testid='floating-ai-btn'] with a real mouse click 3) URL stays on /dashboard. Mitigation: raise the button z-index above the badge (e.g. z-[10000]) or move the button to 'bottom-24 right-6' so the two no longer overlap."
+}

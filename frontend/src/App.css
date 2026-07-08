@@ -1,0 +1,2 @@
+/* Global app-level tweaks live in index.css. Keep this minimal. */
+.App { min-height: 100vh; }

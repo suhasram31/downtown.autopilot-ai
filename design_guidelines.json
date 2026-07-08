@@ -1,0 +1,128 @@
+{
+  "project_name": "AutoPilot AI",
+  "domain": "B2B SaaS Dashboard for Indian SMBs",
+  "theme_strategy": {
+    "mode": "Light mode default, fully dark mode compatible",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) + Liquid Glass",
+    "vibe": "Premium, Confident, Trustworthy, Apple-level Software",
+    "rationale": "Indian SMBs need an interface that feels deeply trustworthy but undeniably advanced. Instead of standard flat 'fintech blue', we elevate the requested primary and accent colors by using 'Liquid Glass' surfaces—combining physical depth, refraction, and stark white/dark structural contrasts. It must not look like a hackathon template."
+  },
+  "colors": {
+    "core": {
+      "primary": "#2563EB",
+      "accent": "#7C3AED",
+      "success": "#16A34A",
+      "warning": "#F59E0B",
+      "danger": "#DC2626"
+    },
+    "surface": {
+      "light": {
+        "background": "#FBFBFC",
+        "card": "#FFFFFF",
+        "glass": "rgba(255, 255, 255, 0.75)",
+        "border": "rgba(0, 0, 0, 0.06)"
+      },
+      "dark": {
+        "background": "#0A0A0B",
+        "card": "#121214",
+        "glass": "rgba(18, 18, 20, 0.65)",
+        "border": "rgba(255, 255, 255, 0.08)"
+      }
+    },
+    "text": {
+      "light": {
+        "primary": "#111827",
+        "secondary": "#6B7280"
+      },
+      "dark": {
+        "primary": "#F9FAFB",
+        "secondary": "#9CA3AF"
+      }
+    }
+  },
+  "typography": {
+    "setup": "Use next/font or standard imports. Do NOT use Inter or Roboto.",
+    "headings": {
+      "font": "Cabinet Grotesk",
+      "fallback": "Outfit",
+      "weights": [500, 700, 800],
+      "styles": "Tight tracking (tracking-tight), never perfectly centered unless intentional for hero sections. Used for page titles, widget titles, and numbers."
+    },
+    "body": {
+      "font": "Manrope",
+      "fallback": "Plus Jakarta Sans",
+      "weights": [400, 500, 600],
+      "styles": "Loose line-height (leading-relaxed) for readability. Used for lists, CRM data, and chat messages."
+    }
+  },
+  "surfaces_and_materials": {
+    "liquid_glass": {
+      "classes_light": "bg-white/70 backdrop-blur-2xl backdrop-saturate-150 border border-white/40 shadow-[0_4px_24px_rgba(0,0,0,0.04)]",
+      "classes_dark": "bg-black/50 backdrop-blur-2xl backdrop-saturate-150 border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.4)]",
+      "usage": "Use ONLY for sticky headers, the floating AI button, floating toolbars, and the main AI Chat command container. Do NOT use for standard data cards."
+    },
+    "bento_cards": {
+      "classes_light": "bg-white border border-gray-100 rounded-2xl shadow-sm",
+      "classes_dark": "bg-[#121214] border border-white/5 rounded-2xl shadow-md",
+      "usage": "Standard widgets for Dashboard, Analytics, CRM profiles."
+    }
+  },
+  "layout_and_spacing": {
+    "system": "Generous Spacing. Never cram data.",
+    "padding": "Use p-6 or p-8 inside cards. Use gap-6 or gap-8 in grids.",
+    "dashboard_grid": "Control Room Protocol: Use a 12-column CSS grid. Feature a 'North Star' wide widget spanning 8 cols (e.g., Revenue + Trend Rechart), and secondary square widgets spanning 4 cols (e.g., Orders, Pending Payments).",
+    "sidebar": "Collapsible left sidebar. Active states use a soft highlight with the Primary color as a thin left border, not a full background fill."
+  },
+  "hero_moment_ai_chat": {
+    "concept": "The 'Command Center'. This shouldn't look like WhatsApp or standard ChatGPT. It should look like an integrated operating system.",
+    "visuals": {
+      "background": "Behind the chat window, place a massive, slow-moving blurred mesh gradient utilizing Primary (#2563EB) and Accent (#7C3AED) at 20% opacity.",
+      "container": "The main chat interface should be floating in the center of the screen using the `liquid_glass` material.",
+      "ai_bubbles": "Use the soft Accent color (#7C3AED) as a thin border or soft background (e.g., `bg-purple-50` in light mode) for AI responses.",
+      "user_bubbles": "Solid Primary color (`bg-blue-600 text-white`).",
+      "suggested_prompts": "Horizontal scrollable list of pill-shaped buttons at the bottom. E.g., 'Generate GST Invoice for Raj', 'Show low stock items'."
+    }
+  },
+  "components": {
+    "kpi_cards": "Must include: Title, Large Number (Cabinet Grotesk), a Recharts Sparkline, and a positive/negative % badge (green/red soft background).",
+    "data_tables": "Used for Orders, CRM, Inventory. Clean, borderless rows (`border-b border-gray-100`), distinct subtle header `bg-gray-50/50`. Add 'Actions' via Shadcn DropdownMenu.",
+    "floating_ai_button": "Fixed bottom-right corner across all pages. Circular, `bg-gradient-to-tr from-blue-600 to-purple-600 text-white`, intense drop shadow, pulsing ring animation.",
+    "invoice_generator": "Provide a split view. Left side: Form inputs. Right side: A 'Paper-like' white PDF preview container with a subtle drop shadow to mimic real A4 paper."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Cards lift slightly (`hover:-translate-y-1 hover:shadow-lg transition-all duration-300`).",
+    "page_transitions": "Framer Motion: Fade and slide up (`initial={{opacity:0, y:10}} animate={{opacity:1, y:0}}`).",
+    "lists": "Staggered entrance animations for CRM rows and Inventory items."
+  },
+  "icons_and_assets": {
+    "icon_library": "lucide-react (Standard) or @phosphor-icons/react (Preferred for high-end look).",
+    "icon_style": "Use uniform stroke width (1.5px).",
+    "image_urls": {
+      "auth_background": {
+        "url": "https://images.unsplash.com/photo-1599422314077-f4dfdaa4cd09?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwyfHxsaXF1aWQlMjBnbGFzcyUyMGFic3RyYWN0JTIwZmx1aWR8ZW58MHx8fHwxNzgzNDUxMzgyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Premium liquid glass abstract texture for Auth screen split-pane background."
+      },
+      "ai_chat_gradient": {
+        "url": "https://images.unsplash.com/photo-1687042277586-971369d3d241?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxhcHBsZSUyMHN0eWxlJTIwYWJzdHJhY3QlMjBncmFkaWVudCUyMDNkfGVufDB8fHx8MTc4MzQ1MTM4MXww&ixlib=rb-4.1.0&q=85",
+        "description": "Apple-style abstract 3D gradient, use as a highly blurred background layer behind the AI Employee chat to make it feel 'alive'."
+      },
+      "crm_customer_avatar_1": {
+        "url": "https://images.unsplash.com/photo-1635907423563-bb17f3d05c70?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBzbWFsbCUyMGJ1c2luZXNzJTIwb3duZXIlMjBzbWlsaW5nJTIwc2hvcHxlbnwwfHx8fDE3ODM0NTEzODF8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Indian small business owner for CRM mock data."
+      }
+    }
+  },
+  "data_and_mocking": {
+    "currency": "INR (₹) formatted precisely (e.g., ₹1,42,500).",
+    "names": "Use realistic Indian entity names (e.g., 'Rajesh Hardware', 'Priya Textiles', 'TechNova Solutions').",
+    "status_tags": "Use Shadcn Badges but override colors. Paid: `bg-green-100 text-green-800`. Pending: `bg-amber-100 text-amber-800`. Overdue: `bg-red-100 text-red-800`."
+  },
+  "instructions_to_main_agent": [
+    "1. Do not use generic tailwind layouts. Build the dashboard grid using the Bento Grid concept (Mode B).",
+    "2. All key interactive elements (buttons, nav links, form inputs) MUST include a kebab-case `data-testid` attribute (e.g., `data-testid='sidebar-nav-dashboard'`).",
+    "3. Implement the AI Employee page as the most visually impressive part of the app. Use Framer Motion for message bubbles and suggested prompt pills.",
+    "4. Use Recharts for the Analytics and Dashboard charts. Make the charts clean, removing grid lines and using smooth curves (`type='monotone'`) colored with the Primary and Accent hexes.",
+    "5. Do NOT create mock data with generic western names (John Doe). Use Indian names and context as instructed.",
+    "6. Build UI using .js files only (no .tsx)."
+  ]
+}
